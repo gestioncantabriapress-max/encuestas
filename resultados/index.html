@@ -157,11 +157,11 @@
 const DATA = {
   datos: true,                          // las tareas de la noche electoral lo ponen en true al subir el escrutinio oficial
   prueba: false,
-  escrutado: 70,                        // % escrutado
-  actualizado: "29 nov 2026, 22:15",
+  escrutado: 80.8,                      // % escrutado
+  actualizado: "29 nov 2026, 22:31",
   espana: {
     total: 350, mayoria: 176,
-    participacion: 79.14, participacion23: 66.6,
+    participacion: 79.6, participacion23: 66.6,
     // En orden para el hemiciclo (de izquierda a derecha). s23 = escaños en 2023 (null si no se presentaba)
     partidos: [
       { n: "Bildu",              s: 7,   s23: 6,    c: "#1aa6a6" },
@@ -174,8 +174,8 @@ const DATA = {
       { n: "PNV",                s: 3,   s23: 5,    c: "#2e8b57" },
       { n: "Junts",              s: 5,   s23: 7,    c: "#00c3b2" },
       { n: "CC",                 s: 2,   s23: 1,    c: "#ffd200" },
-      { n: "PP",                 s: 136, s23: 137,  c: "#1d84ce" },
-      { n: "Vox",                s: 50,  s23: 33,   c: "#5ac035" }
+      { n: "PP",                 s: 135, s23: 137,  c: "#1d84ce" },
+      { n: "Vox",                s: 51,  s23: 33,   c: "#5ac035" }
     ],
     // Congreso en las generales del 23-J de 2023 (resultado oficial), para comparar
     anterior: {
@@ -196,11 +196,15 @@ const DATA = {
     }
   },
   cantabria: {
-    participacion: 0, participacion23: 69.9,
+    participacion: 81.2, participacion23: 69.9,
     // v = % de voto; s = diputados (suman 5); v23/s23 = 2023 (null si el partido no se presentaba)
-    partidos: []
+    partidos: [
+      { n: "PP",   v: 43.3, s: 2, v23: 42.1, s23: 2, c: "#1d84ce" },
+      { n: "PSOE", v: 34.7, s: 2, v23: 33.3, s23: 2, c: "#e30613" },
+      { n: "Vox",  v: 16.6, s: 1, v23: 14.1, s23: 1, c: "#5ac035" }
+    ]
   },
-  fuente: "Datos del Ministerio del Interior, vía OKDIARIO. El PP incluye UPN-PP.",
+  fuente: "Datos del Ministerio del Interior, vía El Mundo. El PP incluye UPN-PP.",
   // Titulares escritos por las tareas de la noche (más reciente primero). Si está vacío, salen titulares automáticos con los datos.
   titulares: []   // { hora: "21:40", t: "Escrutado el 50 %: ..." }
 };
