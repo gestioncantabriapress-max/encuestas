@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deporte cántabro · CantabriaPress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Mismo estilo que el banner de encuestas (tema Newspaper con el verde de cantabriapress.com) */
+  :root{
+    --ink:#111111; --muted:#767676; --line:#ededed; --bg:#ffffff; --soft:#f7f7f7;
+    --accent:#2a8647; --accent-dark:#195136; --accent-soft:#f2f8f4;
+    --live:#e30000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Roboto,Verdana,Geneva,sans-serif;color:var(--ink);background:transparent}
+  .cp-banner{background:var(--bg);border:1px solid var(--line)}
+  .cp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--accent);flex-wrap:wrap;padding-right:14px}
+  .cp-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .cp-tag{background:var(--accent);color:#fff;font-weight:500;font-size:14px;line-height:1;text-transform:uppercase;padding:9px 14px 8px;white-space:nowrap}
+  .cp-title{font-weight:700;font-size:20px;line-height:1.2;padding:8px 0}
+  .cp-body{display:grid;grid-template-columns:1.05fr 1fr}
+  .cp-col{padding:14px 18px;min-width:0}
+  .cp-col + .cp-col{border-left:1px solid var(--line)}
+  .cp-h{font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+  .cp-h span::before{content:"";display:inline-block;width:3px;height:11px;background:var(--accent);margin-right:6px;vertical-align:-1px}
+  .cp-h small{font-weight:500;text-transform:none;color:var(--muted)}
+  .cp-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 18px;background:var(--soft);border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+
+  /* Racing */
+  .rc{background:linear-gradient(110deg,#0f3d22 0%,#1d6b3a 65%,#2a8647 100%);color:#fff;padding:14px 16px 16px;position:relative;overflow:hidden}
+  .rc::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:18px solid rgba(255,255,255,.07)}
+  .rc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:rgba(255,255,255,.85);position:relative;z-index:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .pill.live{background:var(--live)}
+  .pill.live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:14px 0 6px;position:relative;z-index:1}
+  .tm{font-size:17px;font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+  .tm small{display:block;font-size:11px;font-weight:400;color:rgba(255,255,255,.75);margin-top:2px}
+  .res{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+  .res.vs{font-size:22px;font-weight:700;color:rgba(255,255,255,.8)}
+  .clock{text-align:center;font-size:13px;font-weight:700;position:relative;z-index:1}
+  .when{text-align:center;font-size:14px;margin-top:4px;position:relative;z-index:1}
+  .when b{font-size:18px}
+  .meta{text-align:center;font-size:12px;color:rgba(255,255,255,.78);margin-top:4px;position:relative;z-index:1}
+  .last{font-size:12px;color:var(--muted);margin-top:10px}
+  .last b{color:var(--ink)}
+
+  /* Lista de equipos */
+  .mt{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .mt:last-child{border-bottom:0}
+  .badge{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:15px}
+  .mt-t{min-width:0}
+  .mt-n{font-size:14px;font-weight:700;line-height:1.2}
+  .mt-c{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+  .mt-r{font-size:13px;line-height:1.25;margin-top:2px}
+  .mt-d{text-align:right;font-size:12px;line-height:1.3;white-space:nowrap}
+  .mt-d b{display:block;font-size:13px;color:var(--accent-dark)}
+  .mt-d .hoy{color:var(--live)}
+  .empty{font-size:13px;color:var(--muted)}
+
+  @media (max-width:640px){
+    .cp-body{display:block}
+    .cp-col + .cp-col{border-left:0;border-top:1px solid var(--line)}
+    .cp-col{padding:12px 14px}
+    .cp-title{font-size:17px}
+    .res{font-size:34px}
+    .tm{font-size:15px}
+    .cp-foot{padding:6px 14px}
+  }
+</style>
+</head>
+<body>
+<div class="cp-banner" id="cp-banner">
+  <div class="cp-head">
+    <div class="cp-kicker"><span class="cp-tag">Deportes · Cantabria</span><span class="cp-title">El Racing y los equipos cántabros</span></div>
+  </div>
+  <div class="cp-body">
+    <div class="cp-col" id="col-racing"></div>
+    <div class="cp-col" id="col-equipos"></div>
+  </div>
+  <div class="cp-foot"><span>CantabriaPress</span><span id="foot-src"></span></div>
+</div>
+
+<script>
+/* ===================== DATOS (los actualiza la tarea programada) =====================
+   Fechas con hora: "AAAA-MM-DDTHH:MM:00+01:00" (hora de Madrid; +02:00 en verano).
+   Sin hora confirmada: "AAAA-MM-DD".
+   Los partidos ya jugados se ocultan solos. */
+const DATA = {
+  actualizado: "2 dic 2026",
+  racing: {
+    nombre: "Racing",
+    espnId: "87",                                // id del Racing en la API pública de ESPN (marcador en directo)
+    ligas: ["esp.1", "esp.copa_del_rey"],        // LaLiga y Copa del Rey
+    partidos: [
+      { rival: "Deportivo", local: true, fecha: "2026-12-05T14:00:00+01:00", comp: "LaLiga · Jornada 15", lugar: "El Sardinero", tv: "Movistar Plus+" }
+    ]
+  },
+  equipos: [
+    { nombre: "Grupo Alega Cantabria", deporte: "baloncesto", comp: "Primera FEB", partidos: [
+      { rival: "Grupo Ureta Tizona Burgos", local: false, fecha: "2026-12-04T20:45:00+01:00" },
+      { rival: "CB Zamora", local: true, fecha: "2026-12-12T19:00:00+01:00" },
+      { rival: "Cajasiete Gran Canaria", local: false, fecha: "2026-12-19T20:00:00+01:00" },
+      { rival: "Alimerka Oviedo Baloncesto", local: true, fecha: "2026-12-27T18:00:00+01:00" }
+    ]},
+    { nombre: "Gimnástica de Torrelavega", deporte: "futbol", comp: "Segunda Federación · Grupo 1", partidos: [
+      { rival: "Compostela", local: true, fecha: "2026-12-06T19:00:00+01:00" }
+    ]},
+    { nombre: "Rayo Cantabria", deporte: "futbol", comp: "Segunda Federación · Grupo 1", partidos: [
+      { rival: "Arosa", local: true, fecha: "2026-12-06T12:00:00+01:00" }
+    ]},
+    { nombre: "Bathco BM Torrelavega", deporte: "balonmano", comp: "Liga ASOBAL", partidos: [] }
+  ]
+};
+/* ===================================================================================== */
+
+const SPORT = {
+  futbol:     { ico: "⚽", c: "#2a8647" },
+  baloncesto: { ico: "🏀", c: "#d9661f" },
+  balonmano:  { ico: "🤾", c: "#1d5fa8" }
+};
+const TZ = "Europe/Madrid";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dayKey = d => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(d);
+const hasTime = f => f.length > 10;
+const toDate = f => hasTime(f) ? new Date(f) : new Date(f + "T12:00:00+01:00");
+
+function fechaTxt(f){
+  const d = toDate(f);
+  const hoy = dayKey(new Date());
+  const man = dayKey(new Date(Date.now() + 864e5));
+  const k = dayKey(d);
+  const hora = hasTime(f) ? new Intl.DateTimeFormat("es-ES", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(d) : "hora por confirmar";
+  let dia;
+  if (k === hoy) dia = "Hoy";
+  else if (k === man) dia = "Mañana";
+  else dia = new Intl.DateTimeFormat("es-ES", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" }).format(d).replace(/\./g, "");
+  return { dia: dia.charAt(0).toUpperCase() + dia.slice(1), hora, hoy: k === hoy };
+}
+// Un partido deja de mostrarse 3 h después de empezar (o al acabar el día si no tiene hora)
+const pendiente = p => hasTime(p.fecha) ? toDate(p.fecha).getTime() + 3 * 36e5 > Date.now() : p.fecha >= dayKey(new Date());
+
+/* ---------- Columna de equipos ---------- */
+function renderEquipos(){
+  const rows = DATA.equipos.map(e => {
+    const p = e.partidos.filter(pendiente).sort((a, b) => toDate(a.fecha) - toDate(b.fecha))[0];
+    const s = SPORT[e.deporte] || SPORT.futbol;
+    let rival = "Próximo partido por confirmar", der = "";
+    if (p){
+      const t = fechaTxt(p.fecha);
+      rival = "vs " + esc(p.rival) + (p.local ? " · en casa" : " · fuera");
+      der = `<b class="${t.hoy ? "hoy" : ""}">${t.dia}</b>${t.hora}`;
+    }
+    return { p, html: `<div class="mt">
+      <div class="badge" style="background:${s.c}" aria-hidden="true">${s.ico}</div>
+      <div class="mt-t"><div class="mt-c">${esc(e.comp)}</div><div class="mt-n">${esc(e.nombre)}</div><div class="mt-r">${rival}</div></div>
+      <div class="mt-d">${der}</div></div>` };
+  });
+  // primero los que tienen partido, por fecha
+  rows.sort((a, b) => (a.p ? toDate(a.p.fecha) : Infinity) - (b.p ? toDate(b.p.fecha) : Infinity));
+  document.getElementById("col-equipos").innerHTML =
+    `<div class="cp-h"><span>Próximos partidos</span></div>` + rows.map(r => r.html).join("");
+}
+
+/* ---------- Racing ---------- */
+let espn = { actual: null, ultimo: null, proximo: null, ok: false };
+
+function racingStatic(){
+  const p = DATA.racing.partidos.filter(pendiente).sort((a, b) => toDate(a.fecha) - toDate(b.fecha))[0];
+  return p || null;
+}
+
+function renderRacing(){
+  const R = DATA.racing.nombre;
+  let html = `<div class="cp-h"><span>Racing de Santander</span><small>${espn.ok ? "Marcador en directo" : ""}</small></div>`;
+  const ev = espn.actual;
+  if (ev && (ev.state === "in" || ev.state === "post")){
+    const enJuego = ev.state === "in";
+    html += `<div class="rc">
+      <div class="rc-top"><span>${esc(ev.comp)}</span>${enJuego ? `<span class="pill live"><i></i>En directo</span>` : `<span class="pill">Final</span>`}</div>
+      <div class="score"><div class="tm">${esc(ev.home)}</div><div class="res">${ev.hs} - ${ev.as}</div><div class="tm">${esc(ev.away)}</div></div>
+      <div class="clock">${enJuego ? esc(ev.clock) : "Partido terminado"}</div>
+    </div>`;
+  } else {
+    // próximo partido: primero los datos propios (con estadio y TV); si no hay, el calendario de ESPN
+    const p = racingStatic();
+    let home, away, f, comp, meta = "";
+    if (p){
+      home = p.local ? R : p.rival; away = p.local ? p.rival : R; f = p.fecha; comp = p.comp;
+      meta = [p.lugar, p.tv].filter(Boolean).map(esc).join(" · ");
+    } else if (espn.proximo){
+      const n = espn.proximo; home = n.home; away = n.away; f = n.fecha; comp = n.comp;
+    }
+    if (f){
+      const t = fechaTxt(f);
+      const diff = Math.round((new Date(dayKey(toDate(f))) - new Date(dayKey(new Date()))) / 864e5);
+      const cuenta = t.hoy ? "Hoy juega el Racing" : diff === 1 ? "Mañana" : `Faltan ${diff} días`;
+      html += `<div class="rc">
+        <div class="rc-top"><span>${esc(comp || "")}</span><span class="pill">${cuenta}</span></div>
+        <div class="score"><div class="tm">${esc(home)}</div><div class="res vs">vs</div><div class="tm">${esc(away)}</div></div>
+        <div class="when"><b>${t.dia}</b> · ${t.hora}</div>
+        ${meta ? `<div class="meta">${meta}</div>` : ""}
+      </div>`;
+    } else {
+      html += `<div class="rc"><div class="when"><b>Próximo partido por confirmar</b></div></div>`;
+    }
+  }
+  if (espn.ultimo && !(ev && ev.state === "post")){
+    const u = espn.ultimo;
+    html += `<div class="last">Último resultado: <b>${esc(u.home)} ${u.hs} - ${u.as} ${esc(u.away)}</b> <span>(${esc(u.comp)})</span></div>`;
+  }
+  document.getElementById("col-racing").innerHTML = html;
+  sendHeight();
+}
+
+/* ---------- Marcador en directo: API pública de ESPN ---------- */
+const COMP = { "esp.1": "LaLiga", "esp.copa_del_rey": "Copa del Rey" };
+const ymd = d => dayKey(d).replace(/-/g, "");
+const nombre = t => /racing santander/i.test(t.displayName) ? DATA.racing.nombre : (t.shortDisplayName || t.displayName);
+
+async function cargaESPN(){
+  const desde = ymd(new Date(Date.now() - 12 * 864e5)), hasta = ymd(new Date(Date.now() + 40 * 864e5));
+  const evs = [];
+  await Promise.all(DATA.racing.ligas.map(async lg => {
+    try{
+      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/scoreboard?dates=${desde}-${hasta}&limit=500`, { cache: "no-store" });
+      if (!r.ok) return;
+      const j = await r.json();
+      (j.events || []).forEach(e => {
+        const c = e.competitions && e.competitions[0];
+        if (!c || !c.competitors.some(x => String(x.team && x.team.id) === DATA.racing.espnId)) return;
+        const h = c.competitors.find(x => x.homeAway === "home"), a = c.competitors.find(x => x.homeAway === "away");
+        const st = e.status || c.status || {};
+        const ty = st.type || {};
+        let clock = st.displayClock || "";
+        if (/HALFTIME/.test(ty.name || "")) clock = "Descanso";
+        evs.push({
+          fecha: e.date, t: new Date(e.date).getTime(), state: ty.state, comp: COMP[lg] || "",
+          home: nombre(h.team), away: nombre(a.team),
+          hs: h.score != null ? (h.score.displayValue ?? h.score) : "", as: a.score != null ? (a.score.displayValue ?? a.score) : "",
+          clock
+        });
+      });
+      espn.ok = true;
+    }catch(e){ /* sin conexión o bloqueado: se queda con los datos propios */ }
+  }));
+  evs.sort((a, b) => a.t - b.t);
+  const hoy = dayKey(new Date());
+  espn.actual = evs.find(e => e.state === "in") || evs.find(e => e.state === "post" && dayKey(new Date(e.t)) === hoy) || null;
+  espn.ultimo = evs.filter(e => e.state === "post").pop() || null;
+  espn.proximo = evs.find(e => e.state === "pre") || null;
+  renderRacing();
+  // Refresco: cada 30 s con partido en juego o a punto de empezar; si no, cada 10 min
+  const cerca = evs.some(e => e.state === "in" || (e.state === "pre" && e.t - Date.now() < 20 * 6e4 && e.t - Date.now() > -3 * 36e5));
+  setTimeout(cargaESPN, cerca ? 30e3 : 10 * 6e4);
+}
+
+/* ---------- Altura del iframe (misma señal que el banner de encuestas) ---------- */
+function sendHeight(){ try{ parent.postMessage({cpEncuestasAltura: Math.ceil(document.getElementById("cp-banner").getBoundingClientRect().height) + 2}, "*"); }catch(e){} }
+
+document.getElementById("foot-src").textContent = "Calendarios actualizados el " + DATA.actualizado;
+renderEquipos();
+renderRacing();
+cargaESPN();
+setInterval(renderEquipos, 5 * 6e4);
+window.addEventListener("load", sendHeight);
+window.addEventListener("resize", sendHeight);
+setTimeout(sendHeight, 600); setTimeout(sendHeight, 1500);
+</script>
+</body>
+</html>

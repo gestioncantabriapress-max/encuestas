@@ -433,7 +433,7 @@ else if (forced==="resultados") location.replace("resultados/index.html#prueba")
 else if (forced==="encuestas") renderPolls();
 else if (today <= DATA.ultimoDiaEncuestas) renderPolls();
 else if (new Date() < new Date(DATA.eleccion)) renderVeda();
-else location.replace("resultados/index.html");   // desde las 20:00 del 29-N: página de resultados y pactómetro
+else location.replace("deportes/index.html");     // tras las elecciones: banner de deportes (los resultados del 29-N siguen en resultados/index.html)
 
 /* Avisa a la página que lo contiene de la altura, para que el iframe se ajuste solo */
 function sendHeight(){ try{ parent.postMessage({cpEncuestasAltura: Math.ceil(document.getElementById("cp-banner").getBoundingClientRect().height) + 2}, "*"); }catch(e){} }
